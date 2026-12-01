@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MintX Management — Prototype</title>
+<link rel=" stylesheet" href="style.css">
+</head>
+<body class="role-admin">
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="dot">M</span><span class="label">MintX Management</span></div>
+    <nav class="nav" id="navroot"></nav>
+    
+    <div class="profile"><div class="avatar" id="profAv">AK</div><div class="profile-txt"><div style="font-size:13px;font-weight:600" id="profName">Admin User</div><div style="font-size:11px;color:var(--muted)" id="profRole">Administrator</div></div></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="iconbtn" title="Toggle sidebar" onclick="document.getElementById('sidebar').classList.toggle('collapsed');document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div><h1 id="pageTitle">Dashboard</h1><div class="crumb" id="pageCrumb">Workspace / Dashboard</div></div>
+      <div class="spacer"></div>
+      <select id="roleSwitch" onchange="switchRole(this.value)">
+        <option value="admin">View as: Administrator</option>
+        <option value="dev">View as: Developer (Alex Kumar)</option>
+      </select>
+      <button class="btn btn-ghost" style="padding:6px 10px" onclick="logout()">⎋ Log out</button>
+      <button class="iconbtn" title="Notifications" onclick="toggleBell()">🔔<span class="pill-count" id="bellCount" hidden>0</span></button>
+      <button class="iconbtn" title="Toggle light / dark theme" onclick="toggleTheme()">🌓</button>
+    </header>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+<div id="loginScreen" class="loginwrap" hidden></div>
+<div id="bellPanel"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast"></div>
+
+
+<script src="app.js"></script>
+</body>
+</html>
